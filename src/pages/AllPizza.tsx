@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import type { Pizza } from "../types/Pizza";
 import apiClient, { BACKEND_URL } from "../api/apiClient";
 import { toast } from "react-toastify";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 const AllPizza = () => {
+  const navigate = useNavigate();
   const [pizzak, setPizzak] = useState<Array<Pizza>>([]);
 
   useEffect(() => {
@@ -16,16 +17,33 @@ const AllPizza = () => {
 
   return (
     <>
-      {pizzak.map((p) => (
-        <div>
-            <Link to={`/pizza/${p.id}`}>
-            <h1>{p.nev}</h1>
-            <h2>{p.leiras}</h2>
-            <img src={`${BACKEND_URL}/kepek/${p.imageUrl}`} width={200}/>
-            </Link>
-        </div>
-        
-      ))}
+      <table>
+        <thead>
+          <th>Név</th>
+          <th>Leírás</th>
+          <th>Kép</th>
+        </thead>
+        <tbody>
+          {pizzak.map((p) => (
+            <tr key={p.id}>
+              <td>
+                <h1>{p.nev}</h1>
+              </td>
+              <td>
+                <h2>{p.leiras}</h2>
+              </td>
+              <td>
+                  <img src={`${BACKEND_URL}/kepek/${p.imageUrl}`} width={200} />
+              </td>
+              <td>
+                <button onClick={() => navigate(`/pizza/${p.id}`)}>
+                  Megtekintés
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </>
   );
 };
